@@ -11,6 +11,8 @@ export interface WeddingEvent {
   timeLabel: string;
   startISO: string; // with +05:30 offset
   endISO: string;
+  venue?: string;
+  mapsUrl?: string;
   note?: string;
   icon: "flower" | "hands" | "fire" | "sparkles";
 }
@@ -33,6 +35,7 @@ export interface WeddingDetails {
   venueLine2: string;
   venueAddress: string;
   mapsQuery: string;
+  mapsUrl: string;
   osmEmbed: string;
   groomFamily: string;
   brideFamily: string;
@@ -55,13 +58,16 @@ export const wedding: WeddingDetails = {
   muhurthamTimeLabel: "Early Hours · 3:00 AM",
   muhurthamISO: "2026-12-30T03:00:00+05:30",
 
-  // Add venue details below when finalized
-  venueName: "",
-  venueLine1: "",
-  venueLine2: "",
-  venueAddress: "",
-  mapsQuery: "",
-  osmEmbed: "",
+  venueName: "Sree Conventions",
+  venueLine1: "Sree Conventions",
+  venueLine2: "Opp. Cricket Stadium, PM Palem, Visakhapatnam – 530041",
+  venueAddress:
+    "Door No. 1-51/1/1, Plot No. 2 & 3, Opp. Cricket Stadium, PM Palem, Madhurawada, Visakhapatnam, Andhra Pradesh 530041",
+  mapsQuery: "Sree Conventions, Opp Cricket Stadium, PM Palem, Madhurawada, Visakhapatnam 530041",
+  mapsUrl: "https://maps.app.goo.gl/DBRgym7K6TCRtyLu6?g_st=iw",
+  // OpenStreetMap embed centered on Sree Conventions, PM Palem, Visakhapatnam
+  osmEmbed:
+    "https://www.openstreetmap.org/export/embed.html?bbox=83.3439%2C17.7912%2C83.3639%2C17.8032&layer=mapnik&marker=17.79717%2C83.35388",
 
   // Add family names below when finalized
   groomFamily: "",
@@ -70,6 +76,12 @@ export const wedding: WeddingDetails = {
   inviteLine2:
     "we joyfully invite you and your family to the wedding muhurtham and celebrations of our beloved children. Your presence is the greatest gift — please come, bless the couple, and celebrate with us.",
 };
+
+const homeVenue =
+  "Flat No. 102, Nandakam Apartment, Sundar Nagar, PM Palem, Visakhapatnam – 530041";
+const mainVenue =
+  "Sree Conventions, Opp. Cricket Stadium, PM Palem, Madhurawada, Visakhapatnam – 530041";
+const mainMapsUrl = "https://maps.app.goo.gl/DBRgym7K6TCRtyLu6?g_st=iw";
 
 export const events: WeddingEvent[] = [
   {
@@ -80,6 +92,7 @@ export const events: WeddingEvent[] = [
     timeLabel: "Morning Ceremony",
     startISO: "2026-12-24T09:00:00+05:30",
     endISO: "2026-12-24T12:00:00+05:30",
+    venue: homeVenue,
     note: "Blessing the groom with turmeric, sandalwood, and sacred rituals.",
     icon: "hands",
   },
@@ -91,6 +104,7 @@ export const events: WeddingEvent[] = [
     timeLabel: "10:00 AM",
     startISO: "2026-12-27T10:00:00+05:30",
     endISO: "2026-12-27T13:00:00+05:30",
+    venue: homeVenue,
     note: "A vibrant morning of turmeric, blessings, and joyful celebrations.",
     icon: "flower",
   },
@@ -102,6 +116,8 @@ export const events: WeddingEvent[] = [
     timeLabel: "Evening",
     startISO: "2026-12-29T19:00:00+05:30",
     endISO: "2026-12-29T22:30:00+05:30",
+    venue: mainVenue,
+    mapsUrl: mainMapsUrl,
     note: "An evening of warm wishes, dinner, and celebration with family and friends.",
     icon: "sparkles",
   },
@@ -113,6 +129,8 @@ export const events: WeddingEvent[] = [
     timeLabel: "3:00 AM (Early Hours)",
     startISO: "2026-12-30T03:00:00+05:30",
     endISO: "2026-12-30T05:30:00+05:30",
+    venue: mainVenue,
+    mapsUrl: mainMapsUrl,
     note: "The sacred wedding ceremony in the early hours of Wednesday morning.",
     icon: "fire",
   },

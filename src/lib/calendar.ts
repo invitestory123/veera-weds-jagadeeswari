@@ -17,8 +17,12 @@ function toUTCStamp(iso: string): string {
   );
 }
 
+function eventLocation(ev: WeddingEvent): string {
+  return ev.venue || [wedding.venueName, wedding.venueAddress].filter(Boolean).join(", ");
+}
+
 export function googleCalendarUrl(ev: WeddingEvent): string {
-  const location = [wedding.venueName, wedding.venueAddress].filter(Boolean).join(", ");
+  const location = eventLocation(ev);
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: `${ev.title} — ${wedding.groomFirst} weds ${wedding.brideFirst}`,
@@ -32,7 +36,7 @@ export function googleCalendarUrl(ev: WeddingEvent): string {
 
 /** Download an .ics file (Apple / Outlook). */
 export function downloadIcs(ev: WeddingEvent): void {
-  const location = [wedding.venueName, wedding.venueAddress].filter(Boolean).join("\\, ");
+  const location = eventLocation(ev).replace(/,/g, "\\,");
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -61,5 +65,6 @@ export function downloadIcs(ev: WeddingEvent): void {
 }
 
 export function googleMapsUrl(): string {
+  if (wedding.mapsUrl) return wedding.mapsUrl;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(wedding.mapsQuery)}`;
 }

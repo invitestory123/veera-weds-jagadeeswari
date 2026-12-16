@@ -1,4 +1,4 @@
-import { Flower2, HandHeart, Flame, Sparkles, CalendarPlus, Download } from "lucide-react";
+import { Flower2, HandHeart, Flame, Sparkles, CalendarPlus, Download, MapPin } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { events, type WeddingEvent } from "@/config";
 import { googleCalendarUrl, downloadIcs } from "@/lib/calendar";
@@ -34,6 +34,23 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
             <h3 className="font-display text-xl text-[#3d2b1f]">{ev.title}</h3>
             <p className="mt-1.5 text-[13px] font-medium text-[#8c2323]">{ev.dateLabel}</p>
             <p className="text-[12px] tracking-wide text-[#6b543a]">{ev.timeLabel}</p>
+            {ev.venue && (
+              <p className="mt-2 flex items-start gap-1.5 text-[12px] leading-snug text-[#5a4632]">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8c2323]" />
+                {ev.mapsUrl ? (
+                  <a
+                    href={ev.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-[#b98a2f]/60 underline-offset-2 hover:text-[#8c2323]"
+                  >
+                    {ev.venue}
+                  </a>
+                ) : (
+                  <span>{ev.venue}</span>
+                )}
+              </p>
+            )}
             {ev.note && <p className="mt-2 text-[12.5px] leading-relaxed text-[#5a4632]">{ev.note}</p>}
           </div>
         </div>

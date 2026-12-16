@@ -15,7 +15,10 @@ export default function Venue() {
         <Reveal className="text-center">
           <p className="text-[11px] uppercase tracking-[0.42em] text-[#9a6b1f]">వేదిక</p>
           <h2 className="font-script mt-2 text-5xl text-[#7b1e1e]">The Venue</h2>
-          <p className="font-display mt-4 text-lg uppercase tracking-[0.1em] text-[#3d2b1f]">
+          <p className="mt-2 text-[10.5px] uppercase tracking-[0.28em] text-[#9a6b1f]">
+            Reception & Muhurtham
+          </p>
+          <p className="font-display mt-3 text-lg uppercase tracking-[0.1em] text-[#3d2b1f]">
             {wedding.venueName || "Venue To Be Announced"}
           </p>
           <p className="mt-1 text-[13px] tracking-wide text-[#6b543a]">
@@ -39,7 +42,7 @@ export default function Venue() {
               </div>
             </div>
 
-            {wedding.mapsQuery && (
+            {(wedding.mapsUrl || wedding.mapsQuery) && (
               <a
                 href={googleMapsUrl()}
                 target="_blank"
