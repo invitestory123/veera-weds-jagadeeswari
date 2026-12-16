@@ -51,7 +51,7 @@ export const wedding: WeddingDetails = {
   hashtag: "#GirishWedsJagadeeswari",
   blessing: "॥ శ్రీ మహాగణాధిపతయే నమః ॥",
   occasionTelugu: "శుభ ముహూర్తం",
-  occasionLabel: "Wedding Muhurtham",
+  occasionLabel: "Vasamsetti’s Pelli Sandadi",
 
   weekdayLabel: "Wednesday",
   dateLabel: "December 30th, 2026",

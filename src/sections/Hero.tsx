@@ -50,10 +50,10 @@ export default function Hero() {
           <p className="text-[11px] uppercase tracking-[0.42em] text-[#9a6b1f]">
             {wedding.occasionTelugu}
           </p>
-          <h1 className="font-script mt-1 text-[19vw] leading-[1.05] text-[#7b1e1e] sm:text-8xl">
-            Wedding
-            <span className="font-display block text-[7.5vw] uppercase tracking-[0.3em] text-[#9a6b1f] sm:text-3xl">
-              Muhurtham
+          <h1 className="font-script mt-1 text-[13.5vw] leading-[1.08] text-[#7b1e1e] sm:text-7xl">
+            Vasamsetti’s
+            <span className="font-display mt-1 block text-[6.8vw] uppercase tracking-[0.26em] text-[#9a6b1f] sm:text-3xl">
+              Pelli Sandadi
             </span>
           </h1>
         </motion.div>
