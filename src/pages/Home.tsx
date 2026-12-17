@@ -7,6 +7,7 @@ import Events from "@/sections/Events";
 import Venue from "@/sections/Venue";
 import Footer from "@/sections/Footer";
 import Petals from "@/components/Petals";
+import MusicToggle from "@/components/MusicToggle";
 
 export default function Home() {
   // Smoothest scroll — Lenis
@@ -27,6 +28,7 @@ export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-clip bg-[#f7efdb] text-[#3d2b1f]">
       <Petals count={14} />
+      <MusicToggle />
       <Hero />
       <CountdownSection />
       <Invitation />
