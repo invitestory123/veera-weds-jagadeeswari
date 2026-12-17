@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Music, VolumeX } from "lucide-react";
 
+const TARGET_VOLUME = 0.45;
+const FADE_MS = 1000;
+
 /**
  * Floating looping background music toggle.
- * Attempts autoplay on mount and falls back to starting on first guest interaction.
+ * Attempts autoplay on mount, starts cleanly with a smooth fade-in on first
+ * guest interaction if blocked, and avoids audio pops on start or loop.
  */
 export default function MusicToggle() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const fadeRafRef = useRef<number | null>(null);
   const manuallyPausedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
 
@@ -16,32 +21,75 @@ export default function MusicToggle() {
     if (!audio) return;
 
     audio.loop = true;
-    audio.volume = 0.45;
+    audio.volume = 0;
+
+    const cancelFade = () => {
+      if (fadeRafRef.current !== null) {
+        cancelAnimationFrame(fadeRafRef.current);
+        fadeRafRef.current = null;
+      }
+    };
+
+    const fadeIn = () => {
+      cancelFade();
+      const start = performance.now();
+      const startVol = audio.volume;
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / FADE_MS);
+        audio.volume = startVol + (TARGET_VOLUME - startVol) * t;
+        if (t < 1 && !audio.paused) {
+          fadeRafRef.current = requestAnimationFrame(step);
+        } else {
+          fadeRafRef.current = null;
+        }
+      };
+      fadeRafRef.current = requestAnimationFrame(step);
+    };
+
+    const onPlay = () => {
+      setPlaying(true);
+      fadeIn();
+    };
+    const onPause = () => {
+      cancelFade();
+      setPlaying(false);
+    };
+
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
+
+    const events: (keyof WindowEventMap)[] = ["pointerdown", "touchstart", "keydown"];
+    const removeInteractionListeners = () => {
+      events.forEach((evt) => window.removeEventListener(evt, onFirstInteraction));
+    };
 
     const tryPlay = () => {
       if (manuallyPausedRef.current || !audioRef.current) return;
+      audioRef.current.volume = 0;
       audioRef.current
         .play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
+        .then(() => removeInteractionListeners())
+        .catch(() => {
+          // Wait for guest gesture if autoplay is blocked
+        });
     };
-
-    tryPlay();
 
     const onFirstInteraction = (e: Event) => {
       if (buttonRef.current && e.target instanceof Node && buttonRef.current.contains(e.target)) {
         return;
       }
+      removeInteractionListeners();
       tryPlay();
     };
 
-    const events: (keyof WindowEventMap)[] = ["pointerdown", "touchstart", "keydown"];
-    events.forEach((evt) =>
-      window.addEventListener(evt, onFirstInteraction, { once: true, passive: true })
-    );
+    events.forEach((evt) => window.addEventListener(evt, onFirstInteraction, { passive: true }));
+    tryPlay();
 
     return () => {
-      events.forEach((evt) => window.removeEventListener(evt, onFirstInteraction));
+      cancelFade();
+      removeInteractionListeners();
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
       audio.pause();
     };
   }, []);
@@ -52,14 +100,11 @@ export default function MusicToggle() {
 
     if (audio.paused) {
       manuallyPausedRef.current = false;
-      audio
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
+      audio.volume = 0;
+      audio.play().catch(() => setPlaying(false));
     } else {
       manuallyPausedRef.current = true;
       audio.pause();
-      setPlaying(false);
     }
   };
 
